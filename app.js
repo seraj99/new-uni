@@ -19,7 +19,7 @@ const DEFAULT_STATE = {
   isPaused: false,
   pausedAt: null,
   totalPausedMs: 0,
-  activeCourses: ["cs101", "cs102"],
+  activeCourses: ["cs102", "cs103"],
   completedCourses: [],
   completedLessons: [],
   completedAssignments: [],
