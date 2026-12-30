@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جامعة علوم الحاسب الذاتية | Self-Paced CS University</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M32 14L8 26l24 12 20-10v14h4V26L32 14zm-14 19v10c0 4 6 8 14 8s14-4 14-8V33l-14 7-14-7z' fill='%236366f1'/%3E%3C/svg%3E" />
+  <!-- Google Fonts: Tajawal for crisp Arabic UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Google Material Icons (Outlined & Filled) -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-brand" id="nav-home-brand" role="button" tabindex="0">
+      <span class="material-icons-outlined brand-icon">school</span>
+      <div>
+        <h1 class="brand-title">جامعة علوم الحاسب الذاتية</h1>
+        <p class="brand-subtitle">منهج أكاديمي متكامل — 6 فصول دراسية • 29 مادة</p>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-btn active" data-view="dashboard" id="btn-nav-dashboard">
+        <span class="material-icons-outlined">dashboard</span>
+        <span>لوحة التحكم</span>
+      </button>
+      <button class="nav-btn" data-view="catalog" id="btn-nav-catalog">
+        <span class="material-icons-outlined">menu_book</span>
+        <span>المقررات (29)</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-export-json" title="تصدير التقدم (JSON)">
+        <span class="material-icons-outlined">download</span>
+        <span class="btn-label">تصدير</span>
+      </button>
+      <label class="icon-btn" for="input-import-json" title="استيراد التقدم (JSON)" tabindex="0">
+        <span class="material-icons-outlined">upload</span>
+        <span class="btn-label">استيراد</span>
+        <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="app-main">
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view active" aria-labelledby="dashboard-heading">
+      <div class="view-header">
+        <h2 id="dashboard-heading" class="view-title">
+          <span class="material-icons-outlined">space_dashboard</span>
+          لوحة التحكم الدراسية
+        </h2>
+        <div class="study-status-badge" id="study-status-badge">
+          <span class="status-dot"></span>
+          <span id="study-status-text">الدراسة نشطة</span>
+        </div>
+      </div>
+
+      <!-- 4 Main Dashboard Cards -->
+      <div class="dashboard-grid">
+        <!-- Card 1: Current Semester -->
+        <article class="card" id="card-semester">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="material-icons-outlined card-icon primary">calendar_month</span>
+              <h3>الفصل الدراسي الحالي</h3>
+            </div>
+            <button class="btn btn-sm" id="btn-toggle-pause">
+              <span class="material-icons-outlined" id="pause-icon">pause</span>
+              <span id="pause-label">إيقاف مؤقت</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="select-semester">اختر الفصل النشط:</label>
+              <select id="select-semester" class="form-control"></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-start-date">تاريخ البدء:</label>
+                <input type="date" id="input-start-date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>أيام الدراسة الفعّالة:</label>
+                <div class="stat-pill" id="stat-study-days">0 يوم</div>
+              </div>
+            </div>
+            <p class="card-hint" id="semester-desc"></p>
+          </div>
+        </article>
+
+        <!-- Card 2: Progress & Completed Courses -->
+        <article class="card" id="card-progress">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="material-icons-outlined card-icon success">trending_up</span>
+              <h3>التقدم والمقررات المكتملة</h3>
+            </div>
+            <span class="badge badge-success" id="badge-total-percent">0%</span>
+          </div>
+          <div class="card-body">
+            <div class="progress-block">
+              <div class="progress-label">
+                <span>التقدم الكلي في الجامعة</span>
+                <strong id="text-total-progress">0 / 29 مادة</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bar-total-progress" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="progress-block">
+              <div class="progress-label">
+                <span>تقدم الفصل الحالي</span>
+                <strong id="text-semester-progress">0 / 0 مادة</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill secondary" id="bar-semester-progress" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <span class="material-icons-outlined">bookmark_added</span>
+                <div>
+                  <strong id="stat-active-count">0</strong>
+                  <small>مقررات نشطة</small>
+                </div>
+              </div>
+              <div class="mini-stat">
+                <span class="material-icons-outlined">verified</span>
+                <div>
+                  <strong id="stat-completed-count">0</strong>
+                  <small>مقررات مكتملة</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Exams & Schedule -->
+        <article class="card" id="card-exams">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="material-icons-outlined card-icon warning">event_note</span>
+              <h3>الاختبارات والجدول</h3>
+            </div>
+            <span class="badge" id="badge-exams-count">0 نشط</span>
+          </div>
+          <div class="card-body">
+            <div id="exams-list" class="exams-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Assignments & Projects -->
+        <article class="card" id="card-tasks">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="material-icons-outlined card-icon info">checklist</span>
+              <h3>الواجبات والمشاريع</h3>
+            </div>
+            <span class="badge" id="badge-tasks-count">0 / 0</span>
+          </div>
+          <div class="card-body">
+            <form id="form-add-task" class="add-task-form">
+              <input
+                type="text"
+                id="input-new-task"
+                class="form-control"
+                placeholder="أضف مهمة أو واجباً جديداً..."
+                required
+              />
+              <button type="submit" class="btn btn-primary btn-sm" title="إضافة مهمة">
+                <span class="material-icons-outlined">add</span>
+              </button>
+            </form>
+            <ul id="tasks-list" class="tasks-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COURSE CATALOG (6 Semesters, 29 Courses) -->
+    <section id="view-catalog" class="view" aria-labelledby="catalog-heading">
+      <div class="view-header">
+        <h2 id="catalog-heading" class="view-title">
+          <span class="material-icons-outlined">library_books</span>
+          خطة الدراسة والمقررات (6 فصول دراسية)
+        </h2>
+        <div class="catalog-filters">
+          <button class="filter-chip active" data-filter="all">الكل</button>
+          <button class="filter-chip" data-filter="unlocked">المتاحة</button>
+          <button class="filter-chip" data-filter="active">النشطة</button>
+          <button class="filter-chip" data-filter="completed">المكتملة</button>
+        </div>
+      </div>
+
+      <div id="catalog-container" class="catalog-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: COURSE DETAIL & LESSONS -->
+    <section id="view-course" class="view" aria-labelledby="course-detail-title">
+      <div class="course-topbar">
+        <button class="btn btn-ghost" id="btn-back-catalog">
+          <span class="material-icons-outlined">arrow_forward</span>
+          <span>العودة للمقررات</span>
+        </button>
+        <div class="course-topbar-actions">
+          <button class="btn btn-outline" id="btn-course-enroll">
+            <span class="material-icons-outlined">bookmark_add</span>
+            <span>إضافة للدراسة النشطة</span>
+          </button>
+          <button class="btn btn-success" id="btn-course-complete">
+            <span class="material-icons-outlined">check_circle</span>
+            <span>إتمام المقرر</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="course-hero card">
+        <div class="course-hero-meta">
+          <span class="badge" id="course-detail-code">CS101</span>
+          <span class="badge badge-info" id="course-detail-semester">الفصل 1</span>
+          <span class="badge badge-success hidden" id="course-detail-completed-badge">مكتمل</span>
+        </div>
+        <h2 id="course-detail-title">اسم المقرر</h2>
+        <p id="course-detail-desc" class="course-desc"></p>
+        <div class="course-quiz-bar">
+          <button class="btn btn-primary" id="btn-open-midterm">
+            <span class="material-icons-outlined">quiz</span>
+            <span>اختبار منتصف الفصل (Midterm)</span>
+            <span class="quiz-score-pill" id="pill-midterm-score"></span>
+          </button>
+          <button class="btn btn-primary" id="btn-open-final">
+            <span class="material-icons-outlined">assignment_turned_in</span>
+            <span>الاختبار النهائي (Final)</span>
+            <span class="quiz-score-pill" id="pill-final-score"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="course-layout">
+        <aside class="lessons-sidebar card">
+          <h3 class="sidebar-title">
+            <span class="material-icons-outlined">format_list_numbered</span>
+            الدروس
+          </h3>
+          <ul id="lessons-nav-list" class="lessons-nav-list">
+            <!-- Populated by JS -->
+          </ul>
+        </aside>
+
+        <article class="lesson-content card" id="lesson-content-area">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUIZ ENGINE -->
+    <section id="view-quiz" class="view" aria-labelledby="quiz-title">
+      <div class="course-topbar">
+        <button class="btn btn-ghost" id="btn-back-course">
+          <span class="material-icons-outlined">arrow_forward</span>
+          <span>العودة للمقرر</span>
+        </button>
+        <span class="badge badge-warning" id="quiz-type-badge">اختبار</span>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="quiz-header">
+          <h2 id="quiz-title">عنوان الاختبار</h2>
+          <p id="quiz-subtitle" class="card-hint"></p>
+        </div>
+
+        <div id="quiz-result-banner" class="quiz-result-banner hidden"></div>
+
+        <form id="quiz-form" class="quiz-form">
+          <!-- Questions populated by JS -->
+        </form>
+
+        <div class="quiz-footer">
+          <button type="button" class="btn btn-primary" id="btn-submit-quiz">
+            <span class="material-icons-outlined">grading</span>
+            <span>تصحيح الاختبار</span>
+          </button>
+          <button type="button" class="btn btn-outline hidden" id="btn-retry-quiz">
+            <span class="material-icons-outlined">refresh</span>
+            <span>إعادة المحاولة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
